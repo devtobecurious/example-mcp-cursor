@@ -13,6 +13,8 @@ builder.Services.AddSingleton<IPlayerService, PlayerService>();
 builder.Services.AddSingleton<IGameTypeRulesFactory, GameTypeRulesFactory>();
 builder.Services.AddSingleton<ISessionService, SessionService>();
 builder.Services.AddSingleton<ITotoCreatureService, TotoCreatureService>();
+builder.Services.AddSingleton<ITotoLandService, TotoLandService>();
+builder.Services.AddSingleton<ITotoCommanderService, TotoCommanderService>();
 
 var app = builder.Build();
 
