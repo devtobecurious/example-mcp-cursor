@@ -1,0 +1,8 @@
+---
+globs: *.cs
+alwaysApply: false
+---
+## C# and .NET Usage
+- Use C# 12+ features when appropriate (e.g., record types, pattern matching, null-coalescing assignment).
+- Leverage built-in ASP.NET Core features and middleware.
+- Use Entity Framework Core effectively for database operations.

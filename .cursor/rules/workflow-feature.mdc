@@ -1,0 +1,7 @@
+---
+alwaysApply: true
+description: Complete workflow to dev a new feature
+---
+
+# Workflow
+- a chaque nouvelle feature, tu vas creer une issue qui portera le nom de la feature

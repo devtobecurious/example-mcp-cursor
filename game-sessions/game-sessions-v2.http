@@ -1,0 +1,186 @@
+### Variables
+@baseUrl = https://localhost:5001
+@sessionId = {{createDuelSession.response.body.$.id}}
+
+### ==============================================
+### PLAYERS ENDPOINTS
+### ==============================================
+
+### Récupérer un joueur aléatoire
+GET {{baseUrl}}/api/players/random
+
+### Créer un nouveau joueur
+POST {{baseUrl}}/api/players
+Content-Type: application/json
+
+{
+  "name": "Jace Beleren",
+  "email": "jace@planeswalker.com",
+  "passwordHash": "hashed_password_123"
+}
+
+### ==============================================
+### SESSIONS ENDPOINTS - DUEL
+### ==============================================
+
+### Créer une session Duel (VALIDE - 2 joueurs)
+# @name createDuelSession
+POST {{baseUrl}}/api/sessions
+Content-Type: application/json
+
+{
+  "gameType": 0,
+  "playerIds": [1, 2]
+}
+
+### Créer une session Duel (INVALIDE - 3 joueurs)
+POST {{baseUrl}}/api/sessions
+Content-Type: application/json
+
+{
+  "gameType": 0,
+  "playerIds": [1, 2, 3]
+}
+
+### Créer une session Duel (INVALIDE - 1 joueur)
+POST {{baseUrl}}/api/sessions
+Content-Type: application/json
+
+{
+  "gameType": 0,
+  "playerIds": [1]
+}
+
+### ==============================================
+### SESSIONS ENDPOINTS - COMMANDER
+### ==============================================
+
+### Créer une session Commander (VALIDE - 4 joueurs)
+# @name createCommanderSession
+POST {{baseUrl}}/api/sessions
+Content-Type: application/json
+
+{
+  "gameType": 1,
+  "playerIds": [1, 2, 3, 4]
+}
+
+### Créer une session Commander (VALIDE - 2 joueurs)
+POST {{baseUrl}}/api/sessions
+Content-Type: application/json
+
+{
+  "gameType": 1,
+  "playerIds": [1, 2]
+}
+
+### Créer une session Commander (VALIDE - 6 joueurs)
+POST {{baseUrl}}/api/sessions
+Content-Type: application/json
+
+{
+  "gameType": 1,
+  "playerIds": [1, 2, 3, 4, 5, 6]
+}
+
+### Créer une session Commander (INVALIDE - 7 joueurs)
+POST {{baseUrl}}/api/sessions
+Content-Type: application/json
+
+{
+  "gameType": 1,
+  "playerIds": [1, 2, 3, 4, 5, 6, 7]
+}
+
+### Créer une session Commander (INVALIDE - 1 joueur)
+POST {{baseUrl}}/api/sessions
+Content-Type: application/json
+
+{
+  "gameType": 1,
+  "playerIds": [1]
+}
+
+### ==============================================
+### GESTION DES SESSIONS
+### ==============================================
+
+### Récupérer toutes les sessions
+GET {{baseUrl}}/api/sessions
+
+### Récupérer une session par ID (remplacer par un ID réel)
+GET {{baseUrl}}/api/sessions/{{sessionId}}
+
+### Démarrer une session
+POST {{baseUrl}}/api/sessions/{{sessionId}}/start
+
+### Terminer une session avec un gagnant
+POST {{baseUrl}}/api/sessions/{{sessionId}}/complete
+Content-Type: application/json
+
+{
+  "winnerId": 1
+}
+
+### Annuler une session
+POST {{baseUrl}}/api/sessions/{{sessionId}}/cancel
+
+### ==============================================
+### SCÉNARIO COMPLET : Cycle de vie d'une session
+### ==============================================
+
+### 1. Créer une session Duel
+# @name fullCycleDuel
+POST {{baseUrl}}/api/sessions
+Content-Type: application/json
+
+{
+  "gameType": 0,
+  "playerIds": [1, 2]
+}
+
+### 2. Vérifier la session créée
+@fullCycleSessionId = {{fullCycleDuel.response.body.$.id}}
+GET {{baseUrl}}/api/sessions/{{fullCycleSessionId}}
+
+### 3. Démarrer la session
+POST {{baseUrl}}/api/sessions/{{fullCycleSessionId}}/start
+
+### 4. Vérifier que la session est en cours
+GET {{baseUrl}}/api/sessions/{{fullCycleSessionId}}
+
+### 5. Terminer la session avec un gagnant
+POST {{baseUrl}}/api/sessions/{{fullCycleSessionId}}/complete
+Content-Type: application/json
+
+{
+  "winnerId": 1
+}
+
+### 6. Vérifier que la session est terminée
+GET {{baseUrl}}/api/sessions/{{fullCycleSessionId}}
+
+### ==============================================
+### TESTS D'ERREURS
+### ==============================================
+
+### Tenter de démarrer une session inexistante
+POST {{baseUrl}}/api/sessions/00000000-0000-0000-0000-000000000000/start
+
+### Tenter de terminer une session inexistante
+POST {{baseUrl}}/api/sessions/00000000-0000-0000-0000-000000000000/complete
+Content-Type: application/json
+
+{
+  "winnerId": 1
+}
+
+### Créer une session sans joueurs
+POST {{baseUrl}}/api/sessions
+Content-Type: application/json
+
+{
+  "gameType": 0,
+  "playerIds": []
+}
+

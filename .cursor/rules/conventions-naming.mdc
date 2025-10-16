@@ -1,0 +1,173 @@
+---
+alwaysApply: true
+description: Convention de nommage Microsoft .NET (C# Coding Conventions)
+---
+
+# Conventions de Nommage Microsoft .NET
+
+## Classes et Types
+- **PascalCase** pour les noms de classes, interfaces, structs, enums, delegates
+- **Préfixe 'I'** obligatoire pour les interfaces (ex: `IPlayerService`)
+- **Préfixe 'Toto'** ajouté avant chaque nom de classe personnalisée (ex: `TotoPlayer`, `TotoCreature`)
+- Exemples :
+  - `TotoPlayerService` (classe)
+  - `ITotoPlayerService` (interface)
+  - `TotoGameType` (enum)
+  - `TotoPlayerDto` (record)
+
+## Méthodes
+- **PascalCase** pour les noms de méthodes
+- Verbes d'action clairs (Get, Set, Create, Update, Delete, Calculate, Process, etc.)
+- Suffixe **Async** pour les méthodes asynchrones
+- Exemples :
+  - `GetPlayerById(int id)`
+  - `CreateSessionAsync(Session session)`
+  - `CalculateTotalPowerAsync(IEnumerable<int> ids)`
+
+## Propriétés
+- **PascalCase** pour les propriétés publiques et protected
+- Éviter les préfixes (Get/Set déjà gérés par les accesseurs)
+- Exemples :
+  - `public string Name { get; set; }`
+  - `public int ConvertedManaCost { get; set; }`
+  - `protected DateTime CreatedAt { get; set; }`
+
+## Champs (Fields)
+- **_camelCase** avec underscore pour les champs privés
+- **PascalCase** pour les champs publics et protected (rare, préférer les propriétés)
+- **UPPER_CASE** pour les constantes
+- Exemples :
+  - `private readonly IPlayerService _playerService;`
+  - `private List<TotoCreature> _creatures;`
+  - `private int _nextId;`
+  - `public const int MAX_PLAYERS = 4;`
+  - `private const string DEFAULT_GAME_TYPE = "Duel";`
+
+## Variables Locales et Paramètres
+- **camelCase** pour les variables locales et paramètres de méthodes
+- Noms descriptifs et significatifs
+- Exemples :
+  - `var playerName = "John";`
+  - `int creatureId = 1;`
+  - `public void AddPlayer(string playerName, int playerId)`
+
+## Interfaces
+- **PascalCase** avec préfixe **I** obligatoire
+- Nom reflétant le comportement ou la capacité
+- Exemples :
+  - `ITotoPlayerService`
+  - `ITotoGameTypeRulesFactory`
+  - `IRepository<T>`
+
+## Enums
+- **PascalCase** pour le nom de l'enum
+- **PascalCase** pour les valeurs
+- Utiliser des noms au singulier sauf si représente des flags
+- Exemples :
+  ```csharp
+  public enum GameType { Duel, Commander }
+  public enum ManaColor { White, Blue, Black, Red, Green }
+  public enum CreatureAbility { Flying, Trample, Haste }
+  ```
+
+## Namespaces
+- **PascalCase** avec structure hiérarchique
+- Format : `<Company>.<Product>.<Feature>.<SubFeature>`
+- Exemples :
+  - `game_sessions.Features.Sessions.Models`
+  - `game_sessions.Features.Sessions.Services`
+  - `game_sessions.Features.Sessions.Controllers`
+
+## Événements
+- **PascalCase** pour les noms d'événements
+- Préfixe avec un verbe au présent ou au passé
+- Suffixe **EventHandler** pour les delegates d'événements
+- Exemples :
+  - `public event EventHandler PlayerJoined;`
+  - `public event EventHandler<SessionCompletedEventArgs> SessionCompleted;`
+
+## Génériques (Generic Types)
+- **T** pour un seul paramètre de type générique
+- **T** suivi d'un nom descriptif pour plusieurs paramètres (TKey, TValue, TEntity)
+- Exemples :
+  - `public class Repository<T> where T : class`
+  - `public class Dictionary<TKey, TValue>`
+
+## Attributs
+- **PascalCase** avec suffixe **Attribute**
+- Exemples :
+  - `[HttpGet]`
+  - `[Route("api/[controller]")]`
+  - `[Required]`
+
+## Fichiers
+- **PascalCase** correspondant au nom de la classe principale
+- Un fichier = une classe principale (sauf classes internes ou petites classes utilitaires)
+- Exemples :
+  - `TotoPlayer.cs`
+  - `TotoCreatureService.cs`
+  - `ITotoSessionService.cs`
+
+## Booléens
+- Préfixes : **Is**, **Has**, **Can**, **Should**
+- Exemples :
+  - `public bool IsLegendary { get; set; }`
+  - `public bool HasSummingSickness { get; set; }`
+  - `public bool CanAttack { get; set; }`
+  - `private bool _isInitialized;`
+
+## Collections
+- Noms au pluriel pour les collections
+- Exemples :
+  - `public List<TotoPlayer> Players { get; set; }`
+  - `private IEnumerable<TotoCreature> _creatures;`
+  - `public Dictionary<int, TotoSession> Sessions { get; set; }`
+
+## Règles Générales
+1. **Clarté avant concision** : préférer des noms descriptifs
+2. **Éviter les abréviations** sauf si universellement connues (Id, Url, Html, Xml)
+3. **Pas de notation hongroise** (strName, intCount, etc.)
+4. **Pas de underscores** dans les noms publics (sauf champs privés)
+5. **Cohérence** : suivre les mêmes conventions dans tout le projet
+6. **Noms significatifs** : le nom doit révéler l'intention
+
+## Exemples de Bonnes Pratiques
+
+```csharp
+// ✅ CORRECT
+public class TotoPlayerService : ITotoPlayerService
+{
+    private readonly ILogger<TotoPlayerService> _logger;
+    private readonly List<TotoPlayer> _players;
+    private int _nextId;
+    
+    public const int MAX_PLAYERS_PER_SESSION = 8;
+    
+    public async Task<TotoPlayer?> GetPlayerByIdAsync(int playerId)
+    {
+        var player = _players.FirstOrDefault(p => p.Id == playerId);
+        return await Task.FromResult(player);
+    }
+    
+    public bool IsPlayerEligible(TotoPlayer player, GameType gameType)
+    {
+        return player.HasCompletedRegistration && gameType != GameType.Tournament;
+    }
+}
+
+// ❌ INCORRECT
+public class playerservice : IPlayerSvc  // Manque PascalCase et préfixe Toto
+{
+    private ILogger logger;  // Manque underscore
+    private List<TotoPlayer> PlayerList;  // Champ privé ne devrait pas être PascalCase
+    private int nextid;  // Pas d'underscore
+    
+    public const int maxPlayers = 8;  // Constante devrait être UPPER_CASE
+    
+    public async Task<TotoPlayer?> GetPlayer(int id)  // Manque suffixe Async
+    {
+        var p = PlayerList.FirstOrDefault(x => x.Id == id);  // Noms trop courts
+        return await Task.FromResult(p);
+    }
+}
+```

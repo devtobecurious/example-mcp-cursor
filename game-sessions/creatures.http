@@ -1,0 +1,143 @@
+### Fichier de tests HTTP pour les endpoints de créatures
+### Utiliser avec l'extension REST Client dans VS Code
+
+@baseUrl = https://localhost:7001
+@http = http://localhost:5000
+
+### 1. Récupérer toutes les créatures
+GET {{baseUrl}}/api/TotoCreatures
+Accept: application/json
+
+###
+
+### 2. Récupérer une créature par ID
+GET {{baseUrl}}/api/TotoCreatures/1
+Accept: application/json
+
+###
+
+### 3. Rechercher des créatures par nom
+GET {{baseUrl}}/api/TotoCreatures/search/Dragon
+Accept: application/json
+
+###
+
+### 4. Filtrer les créatures par couleur (Red)
+GET {{baseUrl}}/api/TotoCreatures/color/Red
+Accept: application/json
+
+###
+
+### 5. Filtrer les créatures par type
+GET {{baseUrl}}/api/TotoCreatures/type/Dragon
+Accept: application/json
+
+###
+
+### 6. Filtrer les créatures par puissance minimale
+GET {{baseUrl}}/api/TotoCreatures/power/4
+Accept: application/json
+
+###
+
+### 7. Filtrer les créatures par endurance minimale
+GET {{baseUrl}}/api/TotoCreatures/toughness/4
+Accept: application/json
+
+###
+
+### 8. Récupérer toutes les créatures légendaires
+GET {{baseUrl}}/api/TotoCreatures/legendary
+Accept: application/json
+
+###
+
+### 9. Filtrer les créatures par capacité (Flying)
+GET {{baseUrl}}/api/TotoCreatures/ability/Flying
+Accept: application/json
+
+###
+
+### 10. Ajouter une nouvelle créature
+POST {{baseUrl}}/api/TotoCreatures
+Content-Type: application/json
+
+{
+  "name": "Vampire Nighthawk",
+  "manaCost": "1BB",
+  "convertedManaCost": 3,
+  "creatureTypes": ["Vampire", "Shaman"],
+  "colors": ["Black"],
+  "power": 2,
+  "toughness": 3,
+  "abilities": ["Flying", "Deathtouch", "Lifelink"],
+  "oracleText": "Flying, deathtouch, lifelink",
+  "flavorText": "The razor-sharp edges of its wings are matched by its unnatural thirst for blood.",
+  "rarity": "Uncommon",
+  "setCode": "M13",
+  "isLegendary": false,
+  "hasSummingSickness": true
+}
+
+###
+
+### 11. Ajouter un Dragon légendaire
+POST {{baseUrl}}/api/TotoCreatures
+Content-Type: application/json
+
+{
+  "name": "Karrthus, Tyrant of Jund",
+  "manaCost": "4BRG",
+  "convertedManaCost": 7,
+  "creatureTypes": ["Dragon"],
+  "colors": ["Black", "Red", "Green"],
+  "power": 7,
+  "toughness": 7,
+  "abilities": ["Flying", "Haste"],
+  "oracleText": "Flying, haste. When Karrthus enters the battlefield, gain control of all Dragons, then untap them.",
+  "flavorText": "\"All will bow before Jund'simalence.\"",
+  "rarity": "MythicRare",
+  "setCode": "ARB",
+  "isLegendary": true,
+  "hasSummingSickness": false
+}
+
+###
+
+### 12. Mettre à jour une créature
+PUT {{baseUrl}}/api/TotoCreatures/1
+Content-Type: application/json
+
+{
+  "name": "Shivan Dragon",
+  "manaCost": "4RR",
+  "convertedManaCost": 6,
+  "creatureTypes": ["Dragon"],
+  "colors": ["Red"],
+  "power": 6,
+  "toughness": 6,
+  "abilities": ["Flying"],
+  "oracleText": "Flying. {R}: Shivan Dragon gets +1/+0 until end of turn.",
+  "flavorText": "The undisputed master of the mountains of Shiv.",
+  "rarity": "Rare",
+  "setCode": "M21",
+  "isLegendary": false,
+  "hasSummingSickness": true
+}
+
+###
+
+### 13. Calculer la force totale de plusieurs créatures
+POST {{baseUrl}}/api/TotoCreatures/total-power
+Content-Type: application/json
+
+[1, 2, 3]
+
+###
+
+### 14. Supprimer une créature
+DELETE {{baseUrl}}/api/TotoCreatures/5
+Accept: application/json
+
+###
+
